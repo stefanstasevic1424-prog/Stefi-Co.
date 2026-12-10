@@ -1,0 +1,31 @@
+<input type="text" id="pretragaBeleski" class="form-control mb-3" placeholder="Претражи белешке по наслову или предмету..." />
+
+<div class="row" id="listaBeleski">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-3 beleska-kartica">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-primary text-white">@item.Predmet?.NazivPredmeta</div>
+                <div class="card-body">
+                    <h5 class="card-title">@item.Naslov</h5>
+                    <p class="card-text">@item.Sadrzaj</p>
+                </div>
+                <div class="card-footer d-flex justify-content-between align-items-center">
+                    <small class="text-muted">@item.DatumKreiranja.ToShortDateString()</small>
+                    <a asp-action="Edit" asp-route-id="@item.BeleskaID" class="btn btn-sm btn-outline-secondary">Измени</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById("pretragaBeleski").addEventListener("keyup", function () {
+            let filter = this.value.toLowerCase();
+            document.querySelectorAll(".beleska-kartica").forEach(kartica => {
+                kartica.style.display = kartica.innerText.toLowerCase().includes(filter) ? "" : "none";
+            });
+        });
+    </script>
+}
