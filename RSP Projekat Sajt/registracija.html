@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registracija - Tehnička škola Železnik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-top: #cfe1f5;
+      --bg-mid: #dbe8f7;
+      --bg-bottom: #e8eff8;
+      --navy: #1d3657;
+      --text-dark: #111827;
+      --orange: #ef6724;
+      --white: #ffffff;
+      --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--navy);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
+      overflow-x: hidden;
+    }
+
+    .register-page {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      padding: 26px 32px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .top-home-link {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      color: #111111;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      z-index: 10;
+    }
+
+    .top-home-link:hover,
+    .top-home-link:focus-visible {
+      transform: scale(1.08);
+      background-color: rgba(29, 54, 87, 0.08);
+      outline: none;
+    }
+
+    .top-home-link svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .register-heading {
+      font-family: 'Lora', serif;
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+      margin-top: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mode-switch-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .mode-btn {
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+      padding: 4px 10px 6px;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mode-btn.active {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .register-grid {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: center;
+      gap: 32px;
+      flex: 1;
+    }
+
+    .folder-side {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .folder-illustration {
+      width: min(100%, 490px);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 16px 24px rgba(29, 54, 87, 0.14));
+    }
+
+    .form-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-left: 16px;
+    }
+
+    .form-fields {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .signup-only {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .signup-only.hidden {
+      display: none;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: clamp(1.25rem, 2vw, 1.7rem);
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .field-line-input,
+    .field-line-select {
+      width: 100%;
+      border: none;
+      border-bottom: 2px solid #2b5b84;
+      background: transparent;
+      padding: 6px 2px 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field-line-input::placeholder {
+      color: rgba(29, 54, 87, 0.45);
+    }
+
+    .field-line-select {
+      cursor: pointer;
+    }
+
+    .field-line-input:focus,
+    .field-line-select:focus {
+      border-bottom-color: var(--orange);
+    }
+
+    .submit-line-btn {
+      align-self: flex-start;
+      border: none;
+      border-bottom: 2px solid #2b5b84;
+      background: transparent;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--navy);
+      padding: 6px 14px 6px 2px;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .submit-line-btn:hover,
+    .submit-line-btn:focus-visible {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+      outline: none;
+    }
+
+    .success-block {
+      margin-top: 28px;
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .success-text {
+      font-size: clamp(1.3rem, 2vw, 1.7rem);
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .monitor-illustration {
+      width: 155px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 8px 14px rgba(29, 54, 87, 0.14));
+    }
+
+    .contact-footer {
+      position: relative;
+      width: 100%;
+      background-color: var(--orange);
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 24px 56px;
+    }
+
+    .footer-home-link {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      color: #111111;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      z-index: 10;
+    }
+
+    .footer-home-link:hover,
+    .footer-home-link:focus-visible {
+      transform: scale(1.08);
+      background-color: rgba(255, 255, 255, 0.18);
+      outline: none;
+    }
+
+    .footer-home-link svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .contact-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 700;
+      color: var(--white);
+      text-align: center;
+      margin-top: 4px;
+      margin-bottom: 28px;
+      letter-spacing: 0.3px;
+    }
+
+    .contact-card {
+      position: relative;
+      background-color: var(--white);
+      width: min(100%, 1060px);
+      min-height: 470px;
+      border-radius: 34px;
+      padding: 42px 32px 54px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card-subtitle {
+      font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 34px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+
+    .phone-info-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .contact-line {
+      font-size: clamp(1.1rem, 1.75vw, 1.48rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.4;
+    }
+
+    .contact-line a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .contact-line a:hover {
+      color: var(--orange);
+      text-decoration: underline;
+    }
+
+    .mail-line {
+      margin-bottom: 36px;
+    }
+
+    .address-line {
+      margin-bottom: 30px;
+    }
+
+    .maps-link {
+      display: inline-block;
+      margin-top: 6px;
+      transition: transform 0.22s ease;
+    }
+
+    .maps-link:hover,
+    .maps-link:focus-visible {
+      transform: scale(1.07);
+      outline: none;
+    }
+
+    .maps-icon {
+      width: 112px;
+      height: 112px;
+      display: block;
+    }
+
+    .footer-books-cap {
+      position: absolute;
+      right: 34px;
+      bottom: 18px;
+      width: 195px;
+      height: auto;
+      pointer-events: none;
+    }
+
+    @media (max-width: 900px) {
+      .register-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .form-side {
+        align-items: center;
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .register-page {
+        padding: 20px 18px 36px;
+      }
+
+      .top-home-link,
+      .footer-home-link {
+        top: 14px;
+        right: 14px;
+      }
+
+      .contact-card {
+        padding: 34px 20px 44px;
+        border-radius: 26px;
+      }
+
+      .footer-books-cap {
+        position: static;
+        margin-top: 26px;
+        width: 155px;
+      }
+    }
+  </style>
+</head>
+<body id="vrh">
+  <section class="register-page" aria-labelledby="naslov-registracija">
+    <a class="top-home-link" href="index.html#vrh" title="Početna stranica" aria-label="Početna stranica">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5" />
+        <path d="M5 9.5V20h14V9.5" />
+        <path d="M9.5 20v-6h5v6" />
+      </svg>
+    </a>
+
+    <h1 id="naslov-registracija" class="register-heading">Registracija</h1>
+
+    <div class="mode-switch-row">
+      <button type="button" id="btn-signup" class="mode-btn active">Sign Up</button>
+      <button type="button" id="btn-login" class="mode-btn">Log In</button>
+    </div>
+
+    <div class="register-grid">
+      <div class="folder-side">
+        <svg class="folder-illustration" viewBox="0 0 520 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Žuta fascikla sa oblicima">
+          <polyline
+            points="135,132 155,108 175,132 195,108 215,132 235,108"
+            fill="none"
+            stroke="#6c5ce7"
+            stroke-width="14"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="152" cy="202" r="21" fill="#4ecdc4" />
+          <circle cx="242" cy="152" r="14" fill="#f28c4b" />
+          <rect x="208" y="182" width="38" height="38" rx="6" fill="#2c3556" />
+          <polygon points="315,118 358,105 372,148 329,161" fill="#46b8b0" />
+          <polygon points="312,188 345,175 370,198 358,232 322,232 305,208" fill="#f39c96" />
+          <circle cx="408" cy="176" r="10" fill="#eb9ac0" />
+
+          <path d="M92 184C92 175 99 168 108 168H186L205 186H396C405 186 412 193 412 202V352L92 312V184Z" fill="#e8b824" />
+          <polygon points="62,256 436,204 368,392 84,324" fill="#f9d434" />
+        </svg>
+      </div>
+
+      <div class="form-side">
+        <form id="auth-form" class="form-fields" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="email">Email:</label>
+            <input id="email" class="field-line-input" type="email" placeholder="name@example.com" autocomplete="email" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="password">Password:</label>
+            <input id="password" class="field-line-input" type="password" placeholder="••••••••" autocomplete="current-password" />
+          </div>
+
+          <div id="signup-fields" class="signup-only">
+            <div class="field-group">
+              <label class="field-label" for="ime">Ime:</label>
+              <input id="ime" class="field-line-input" type="text" placeholder="Jane" autocomplete="given-name" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="prezime">Prezime:</label>
+              <input id="prezime" class="field-line-input" type="text" placeholder="Doe" autocomplete="family-name" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="smer">Smer:</label>
+              <select id="smer" class="field-line-select">
+                <option value="" selected disabled>Izaberi smer...</option>
+                <option value="Tehničar informacionih tehnologija">Tehničar informacionih tehnologija</option>
+                <option value="Elektrotehničar računara">Elektrotehničar računara</option>
+                <option value="Tehničar za kompjutersko upravljanje CNC mašina">Tehničar za kompjutersko upravljanje CNC mašina</option>
+                <option value="Tehničar za kompjutersko konstruisanje">Tehničar za kompjutersko konstruisanje</option>
+                <option value="Bravar - zavarivač">Bravar - zavarivač</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="godina">Godina:</label>
+              <select id="godina" class="field-line-select">
+                <option value="" selected disabled>Izaberi godinu...</option>
+                <option value="1. godina">1. godina</option>
+                <option value="2. godina">2. godina</option>
+                <option value="3. godina">3. godina</option>
+                <option value="4. godina">4. godina</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="submit-btn" class="submit-line-btn">Sign Up</button>
+        </form>
+
+        <div class="success-block">
+          <p id="status-text" class="success-text">Registracija uspešna!</p>
+
+          <svg class="monitor-illustration" viewBox="0 0 180 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monitor sa grafikonima">
+            <rect x="76" y="96" width="28" height="16" fill="#233044" />
+            <rect x="58" y="110" width="64" height="8" rx="3" fill="#2c3e58" />
+            <rect x="18" y="10" width="144" height="88" rx="8" fill="#1f2d42" />
+            <rect x="25" y="17" width="130" height="72" rx="3" fill="#ffffff" />
+
+            <circle cx="44" cy="34" r="11" fill="#46b8b0" />
+            <path d="M44 34L44 23A11 11 0 0 1 55 34Z" fill="#f3b826" />
+
+            <rect x="62" y="23" width="86" height="22" rx="2" fill="#228b73" />
+            <polyline points="66,38 78,31 90,37 104,27 118,35 132,28 144,34" fill="none" stroke="#8be9a8" stroke-width="2.5" />
+
+            <rect x="105" y="48" width="43" height="16" rx="2" fill="#ef6724" />
+
+            <line x1="33" y1="54" x2="54" y2="54" stroke="#2d68a6" stroke-width="2.5" />
+            <line x1="33" y1="62" x2="54" y2="62" stroke="#2d68a6" stroke-width="2.5" />
+            <line x1="33" y1="70" x2="54" y2="70" stroke="#2d68a6" stroke-width="2.5" />
+
+            <rect x="64" y="50" width="36" height="32" rx="2" fill="#1e3657" />
+            <rect x="70" y="66" width="5" height="11" fill="#ef6724" />
+            <rect x="78" y="60" width="5" height="17" fill="#f3b826" />
+            <rect x="86" y="55" width="5" height="22" fill="#46b8b0" />
+
+            <rect x="105" y="67" width="43" height="15" rx="2" fill="#3a86e8" />
+            <circle cx="126" cy="74.5" r="5.5" fill="none" stroke="#ffffff" stroke-width="2.5" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="kontakt" class="contact-footer">
+    <a class="footer-home-link" href="index.html#vrh" title="Nazad na početnu stranicu" aria-label="Nazad na početnu stranicu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5" />
+        <path d="M5 9.5V20h14V9.5" />
+        <path d="M9.5 20v-6h5v6" />
+      </svg>
+    </a>
+
+    <h2 class="contact-title">Kontakt administratora</h2>
+
+    <div class="contact-card">
+      <p class="card-subtitle">OVDE MOŽETE NAĆI KONTAKT I SUPPORT:</p>
+
+      <div class="contact-row">
+        <svg class="phone-info-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 10c-2 0-4 2-4 5 0 13 10 23 23 23 3 0 5-2 5-4l-3-7c-1-2-3-2-5-1l-3 2c-4-2-7-5-9-9l2-3c1-2 1-4-1-5l-5-1z" fill="#e5b822" />
+          <circle cx="31" cy="15" r="10" fill="#a3c475" />
+          <rect x="29.7" y="13.5" width="2.6" height="6.5" rx="1.2" fill="#2b579a" />
+          <circle cx="31" cy="10.8" r="1.4" fill="#2b579a" />
+        </svg>
+
+        <p class="contact-line">
+          Broj: <a href="tel:+38161123456">061 123 456</a>
+        </p>
+
+        <svg class="phone-info-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 10c-2 0-4 2-4 5 0 13 10 23 23 23 3 0 5-2 5-4l-3-7c-1-2-3-2-5-1l-3 2c-4-2-7-5-9-9l2-3c1-2 1-4-1-5l-5-1z" fill="#e5b822" />
+          <circle cx="31" cy="15" r="10" fill="#a3c475" />
+          <rect x="29.7" y="13.5" width="2.6" height="6.5" rx="1.2" fill="#2b579a" />
+          <circle cx="31" cy="10.8" r="1.4" fill="#2b579a" />
+        </svg>
+      </div>
+
+      <p class="contact-line mail-line">
+        Mail: <a href="mailto:tsz.support@gmail.com">tsz.support@gmail.com</a>
+      </p>
+
+      <p class="contact-line address-line">
+        Adresa: Jugoslovenska 4, Beograd, Železnik
+      </p>
+
+      <a
+        class="maps-link"
+        href="https://www.google.com/maps/search/?api=1&query=Jugoslovenska+4,+Beograd,+Zeleznik"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Otvori lokaciju na Google mapama"
+        aria-label="Otvori Jugoslovenska 4, Beograd, Železnik na Google mapama"
+      >
+        <svg class="maps-icon" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="24" width="84" height="84" rx="14" fill="#e8eaed" />
+          <path d="M24 24H76L10 90V38C10 30.3 16.3 24 24 24Z" fill="#34a853" />
+          <path d="M76 24L94 42V94C94 101.7 87.7 108 80 108H32L76 24Z" fill="#f1f3f4" />
+          <path d="M10 90L76 24L86 34L20 100L10 90Z" fill="#fbbc04" />
+          <path d="M20 100L52 68L92 108H32C24 108 20 100 20 100Z" fill="#4285f4" />
+          <text x="33" y="58" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25" fill="#ffffff">G</text>
+          <path d="M84 10C68.5 10 56 22.5 56 38C56 59 84 88 84 88C84 88 112 59 112 38C112 22.5 99.5 10 84 10Z" fill="#ea4335" />
+          <circle cx="84" cy="38" r="10.5" fill="#8c1d18" />
+        </svg>
+      </a>
+
+      <svg class="footer-books-cap" viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="26" y="122" width="164" height="32" rx="7" fill="#f3a833" />
+        <rect x="38" y="127" width="146" height="22" rx="4" fill="#fbf6e8" />
+        <line x1="42" y1="134" x2="180" y2="134" stroke="#dfd6c3" stroke-width="2" />
+        <line x1="42" y1="141" x2="180" y2="141" stroke="#dfd6c3" stroke-width="2" />
+
+        <rect x="18" y="92" width="164" height="30" rx="7" fill="#f26b6b" />
+        <rect x="30" y="97" width="146" height="20" rx="4" fill="#fbf6e8" />
+        <line x1="34" y1="103" x2="172" y2="103" stroke="#dfd6c3" stroke-width="2" />
+        <line x1="34" y1="110" x2="172" y2="110" stroke="#dfd6c3" stroke-width="2" />
+
+        <path d="M62 56V78C62 86 144 86 144 78V56" fill="#2366b8" />
+        <polygon points="103,24 196,46 103,68 10,46" fill="#3a86e8" />
+        <line x1="176" y1="51" x2="176" y2="102" stroke="#f5c443" stroke-width="3.2" stroke-linecap="round" />
+        <polygon points="171,102 181,102 183,115 169,115" fill="#f5c443" />
+      </svg>
+    </div>
+  </footer>
+
+  <script>
+    const btnSignup = document.getElementById('btn-signup');
+    const btnLogin = document.getElementById('btn-login');
+    const signupFields = document.getElementById('signup-fields');
+    const submitBtn = document.getElementById('submit-btn');
+    const authForm = document.getElementById('auth-form');
+    const statusText = document.getElementById('status-text');
+
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const imeInput = document.getElementById('ime');
+    const prezimeInput = document.getElementById('prezime');
+    const smerSelect = document.getElementById('smer');
+    const godinaSelect = document.getElementById('godina');
+
+    let mode = 'signup';
+
+    function updateYearOptions() {
+      const isBravar = smerSelect.value === 'Bravar - zavarivač';
+      const prevValue = godinaSelect.value;
+
+      godinaSelect.innerHTML = '';
+      const placeholderOpt = document.createElement('option');
+      placeholderOpt.value = '';
+      placeholderOpt.textContent = 'Izaberi godinu...';
+      placeholderOpt.disabled = true;
+      placeholderOpt.selected = true;
+      godinaSelect.appendChild(placeholderOpt);
+
+      const maxYear = isBravar ? 3 : 4;
+      for (let y = 1; y <= maxYear; y++) {
+        const opt = document.createElement('option');
+        opt.value = `${y}. godina`;
+        opt.textContent = `${y}. godina`;
+        godinaSelect.appendChild(opt);
+      }
+
+      if (prevValue && Array.from(godinaSelect.options).some((o) => o.value === prevValue)) {
+        godinaSelect.value = prevValue;
+      }
+    }
+
+    smerSelect.addEventListener('change', updateYearOptions);
+    updateYearOptions();
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      const isSignup = mode === 'signup';
+      btnSignup.classList.toggle('active', isSignup);
+      btnLogin.classList.toggle('active', !isSignup);
+      signupFields.classList.toggle('hidden', !isSignup);
+      submitBtn.textContent = isSignup ? 'Sign Up' : 'Log In';
+    }
+
+    btnSignup.addEventListener('click', () => setMode('signup'));
+    btnLogin.addEventListener('click', () => setMode('login'));
+
+    function readUsers() {
+      try {
+        return JSON.parse(localStorage.getItem('tsz_korisnici_lista') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeUsers(users) {
+      try {
+        localStorage.setItem('tsz_korisnici_lista', JSON.stringify(users));
+      } catch (e) {}
+    }
+
+    function saveCurrentStudent(user) {
+      const punoIme = `${user.ime} ${user.prezime}`.trim();
+      try {
+        localStorage.setItem('tsz_ulogovani_ucenik', JSON.stringify(user));
+        localStorage.setItem('tsz_ucenik_profil', JSON.stringify({
+          ime: punoIme,
+          imeSamo: user.ime,
+          prezimeSamo: user.prezime,
+          smer: user.smer,
+          godina: user.godina
+        }));
+      } catch (e) {}
+    }
+
+    authForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const email = emailInput.value.trim().toLowerCase();
+      const password = passwordInput.value;
+
+      if (!email || !email.includes('@')) {
+        statusText.textContent = 'Unesi ispravan email.';
+        return;
+      }
+
+      if (!password || password.length < 4) {
+        statusText.textContent = 'Unesi lozinku (najmanje 4 karaktera).';
+        return;
+      }
+
+      const users = readUsers();
+
+      if (mode === 'signup') {
+        const ime = imeInput.value.trim();
+        const prezime = prezimeInput.value.trim();
+        const smer = smerSelect.value;
+        const godina = godinaSelect.value;
+
+        if (!ime || !prezime || !smer || !godina) {
+          statusText.textContent = 'Popuni ime, prezime, smer i godinu.';
+          return;
+        }
+
+        if (users.some((u) => u.email === email)) {
+          statusText.textContent = 'Nalog sa tim emailom već postoji.';
+          return;
+        }
+
+        const newUser = { email, password, ime, prezime, smer, godina };
+        users.push(newUser);
+        writeUsers(users);
+        saveCurrentStudent(newUser);
+
+        statusText.textContent = 'Registracija uspešna!';
+        window.location.href = 'index.html#vrh';
+      } else {
+        const found = users.find((u) => u.email === email && u.password === password);
+        if (!found) {
+          statusText.textContent = 'Pogrešan email ili password.';
+          return;
+        }
+
+        saveCurrentStudent(found);
+        statusText.textContent = 'Registracija uspešna!';
+        window.location.href = 'index.html#vrh';
+      }
+    });
+  </script>
+</body>
+</html>

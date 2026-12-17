@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domaći zadaci - Tehnička škola Železnik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-top: #cfe1f5;
+      --bg-mid: #dbe8f7;
+      --bg-bottom: #e8eff8;
+      --navy: #1d3657;
+      --orange: #ef6724;
+      --text-dark: #111827;
+      --white: #ffffff;
+      --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--navy);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
+      overflow-x: hidden;
+    }
+
+    .homework-page {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      padding: 32px 38px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .notebook-corner {
+      position: absolute;
+      top: 18px;
+      left: 24px;
+      width: 138px;
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(29, 54, 87, 0.12));
+    }
+
+    .top-home-link {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      color: #111111;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      z-index: 10;
+    }
+
+    .top-home-link:hover,
+    .top-home-link:focus-visible {
+      transform: scale(1.08);
+      background-color: rgba(29, 54, 87, 0.08);
+      outline: none;
+    }
+
+    .top-home-link svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .homework-header {
+      text-align: center;
+      margin-top: 4px;
+      margin-bottom: 42px;
+    }
+
+    .homework-heading {
+      font-family: 'Lora', serif;
+      font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.18;
+    }
+
+    .subject-switch-bar {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .subject-select-label {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .subject-select {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--navy);
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 2px solid var(--navy);
+      border-radius: 10px;
+      padding: 6px 14px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .subject-select:focus {
+      border-color: var(--orange);
+    }
+
+    .homework-grid {
+      width: 100%;
+      max-width: 1040px;
+      margin: 14px auto 0;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      row-gap: 36px;
+      column-gap: 32px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .grid-spacer {
+      height: 1px;
+    }
+
+    .deadline-heading {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+      font-weight: 600;
+      color: var(--navy);
+      text-align: center;
+    }
+
+    .hw-item {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.55rem, 2.5vw, 2.25rem);
+      font-weight: 500;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-left: 16px;
+    }
+
+    .hw-item::before {
+      content: "•";
+      font-size: 1.9rem;
+      line-height: 1;
+      color: var(--navy);
+    }
+
+    .hw-date {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.45rem, 2.3vw, 2.1rem);
+      font-weight: 500;
+      color: var(--navy);
+      text-align: center;
+    }
+
+    .back-link-wrap {
+      margin-top: 48px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background-color: var(--navy);
+      color: var(--white);
+      font-size: 0.98rem;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 10px;
+      box-shadow: 0 6px 14px rgba(29, 54, 87, 0.18);
+      transition: background-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .back-btn:hover,
+    .back-btn:focus-visible {
+      background-color: var(--orange);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .books-bottom-left {
+      position: absolute;
+      bottom: 22px;
+      left: 28px;
+      width: 158px;
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(29, 54, 87, 0.14));
+    }
+
+    .contact-footer {
+      position: relative;
+      width: 100%;
+      background-color: var(--orange);
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 24px 56px;
+    }
+
+    .footer-home-link {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      color: #111111;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      z-index: 10;
+    }
+
+    .footer-home-link:hover,
+    .footer-home-link:focus-visible {
+      transform: scale(1.08);
+      background-color: rgba(255, 255, 255, 0.18);
+      outline: none;
+    }
+
+    .footer-home-link svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .contact-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 700;
+      color: var(--white);
+      text-align: center;
+      margin-top: 4px;
+      margin-bottom: 28px;
+      letter-spacing: 0.3px;
+    }
+
+    .contact-card {
+      position: relative;
+      background-color: var(--white);
+      width: min(100%, 1060px);
+      min-height: 470px;
+      border-radius: 34px;
+      padding: 42px 32px 54px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card-subtitle {
+      font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 34px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+
+    .phone-info-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .contact-line {
+      font-size: clamp(1.1rem, 1.75vw, 1.48rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.4;
+    }
+
+    .contact-line a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .contact-line a:hover {
+      color: var(--orange);
+      text-decoration: underline;
+    }
+
+    .mail-line {
+      margin-bottom: 36px;
+    }
+
+    .address-line {
+      margin-bottom: 30px;
+    }
+
+    .maps-link {
+      display: inline-block;
+      margin-top: 6px;
+      transition: transform 0.22s ease;
+    }
+
+    .maps-link:hover,
+    .maps-link:focus-visible {
+      transform: scale(1.07);
+      outline: none;
+    }
+
+    .maps-icon {
+      width: 112px;
+      height: 112px;
+      display: block;
+    }
+
+    .footer-books-cap {
+      position: absolute;
+      right: 34px;
+      bottom: 18px;
+      width: 195px;
+      height: auto;
+      pointer-events: none;
+    }
+
+    @media (max-width: 900px) {
+      .homework-page {
+        padding: 26px 20px 140px;
+      }
+
+      .notebook-corner {
+        width: 96px;
+        top: 14px;
+        left: 14px;
+      }
+
+      .homework-header {
+        margin-top: 42px;
+      }
+
+      .homework-grid {
+        grid-template-columns: 1fr;
+        row-gap: 18px;
+        text-align: center;
+      }
+
+      .grid-spacer {
+        display: none;
+      }
+
+      .hw-item {
+        justify-content: center;
+        padding-left: 0;
+      }
+
+      .books-bottom-left {
+        width: 112px;
+        left: 16px;
+        bottom: 14px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .top-home-link,
+      .footer-home-link {
+        top: 14px;
+        right: 14px;
+      }
+
+      .contact-card {
+        padding: 34px 20px 44px;
+        border-radius: 26px;
+      }
+
+      .footer-books-cap {
+        position: static;
+        margin-top: 26px;
+        width: 155px;
+      }
+    }
+  </style>
+</head>
+<body id="vrh">
+  <section class="homework-page" aria-labelledby="naslov-domaci">
+    <svg class="notebook-corner" viewBox="0 0 150 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sveska i olovka">
+      <path d="M12 24C28 16 48 16 66 26V92C48 84 28 84 12 92V24Z" fill="#e8eef7" stroke="#1d3657" stroke-width="2.6" stroke-linejoin="round" />
+      <path d="M120 24C104 16 84 16 66 26V92C84 84 104 84 120 92V24Z" fill="#f4f8fd" stroke="#1d3657" stroke-width="2.6" stroke-linejoin="round" />
+      <line x1="22" y1="40" x2="54" y2="40" stroke="#7c96b8" stroke-width="2" stroke-linecap="round" />
+      <line x1="22" y1="52" x2="54" y2="52" stroke="#7c96b8" stroke-width="2" stroke-linecap="round" />
+      <line x1="22" y1="64" x2="54" y2="64" stroke="#7c96b8" stroke-width="2" stroke-linecap="round" />
+      <line x1="78" y1="40" x2="110" y2="40" stroke="#7c96b8" stroke-width="2" stroke-linecap="round" />
+      <line x1="78" y1="52" x2="110" y2="52" stroke="#7c96b8" stroke-width="2" stroke-linecap="round" />
+      <line x1="78" y1="64" x2="110" y2="64" stroke="#7c96b8" stroke-width="2" stroke-linecap="round" />
+      <g transform="rotate(-32 104 42)">
+        <rect x="64" y="34" width="66" height="10" rx="2" fill="#f5c443" stroke="#1d3657" stroke-width="2" />
+        <polygon points="64,34 52,39 64,44" fill="#f3d6b6" stroke="#1d3657" stroke-width="2" stroke-linejoin="round" />
+        <polygon points="56,37.3 52,39 56,40.7" fill="#1d3657" />
+      </g>
+    </svg>
+
+    <a class="top-home-link" href="index.html#vrh" title="Početna stranica" aria-label="Početna stranica">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5" />
+        <path d="M5 9.5V20h14V9.5" />
+        <path d="M9.5 20v-6h5v6" />
+      </svg>
+    </a>
+
+    <header class="homework-header">
+      <h1 id="naslov-domaci" class="homework-heading">
+        Domaći zadaci -<br />
+        <span id="naziv-predmeta">izabrani predmet</span>
+      </h1>
+
+      <div class="subject-switch-bar">
+        <label class="subject-select-label" for="izbor-predmeta">Predmet:</label>
+        <select id="izbor-predmeta" class="subject-select">
+          <option value="izabrani predmet">izabrani predmet</option>
+          <option value="Matematika">Matematika</option>
+          <option value="Srpski jezik">Srpski jezik</option>
+          <option value="Engleski">Engleski</option>
+          <option value="Programiranje">Programiranje</option>
+          <option value="Razvoj softverskih projekata">Razvoj softverskih projekata</option>
+          <option value="Preduzetništvo">Preduzetništvo</option>
+          <option value="Računarske mreže i sistemi">Računarske mreže i sistemi</option>
+          <option value="Veb programiranje">Veb programiranje</option>
+          <option value="Baze podataka">Baze podataka</option>
+          <option value="Testiranje softvera">Testiranje softvera</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="homework-grid">
+      <div class="grid-spacer"></div>
+      <div class="deadline-heading">Rok domaćih zadataka</div>
+
+      <div class="hw-item">
+        Prvi domaći - <span id="poeni-1">_ / 100</span>
+      </div>
+      <div id="datum-1" class="hw-date">Datum</div>
+
+      <div class="hw-item">
+        Drugi domaći - <span id="poeni-2">_ / 100</span>
+      </div>
+      <div id="datum-2" class="hw-date">Datum</div>
+
+      <div class="hw-item">
+        Treći domaći - <span id="poeni-3">_ / 100</span>
+      </div>
+      <div id="datum-3" class="hw-date">Datum</div>
+    </div>
+
+    <div class="back-link-wrap">
+      <a class="back-btn" href="pregled-predmeta.html">← Nazad na pregled predmeta</a>
+    </div>
+
+    <svg class="books-bottom-left" viewBox="0 0 180 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <polygon points="36,36 128,16 146,56 54,76" fill="#2e9b6f" />
+      <polygon points="48,42 120,26 132,50 60,66" fill="#f7f4eb" />
+      <polygon points="18,74 114,50 136,96 40,120" fill="#d94e67" />
+      <polygon points="30,78 108,58 124,90 46,110" fill="#fbf6e8" />
+      <circle cx="77" cy="84" r="14" fill="#6d4c41" />
+      <circle cx="77" cy="84" r="9" fill="#8d6e63" />
+    </svg>
+  </section>
+
+  <footer id="kontakt" class="contact-footer">
+    <a class="footer-home-link" href="index.html#vrh" title="Nazad na početnu stranicu" aria-label="Nazad na početnu stranicu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5" />
+        <path d="M5 9.5V20h14V9.5" />
+        <path d="M9.5 20v-6h5v6" />
+      </svg>
+    </a>
+
+    <h2 class="contact-title">Kontakt administratora</h2>
+
+    <div class="contact-card">
+      <p class="card-subtitle">OVDE MOŽETE NAĆI KONTAKT I SUPPORT:</p>
+
+      <div class="contact-row">
+        <svg class="phone-info-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 10c-2 0-4 2-4 5 0 13 10 23 23 23 3 0 5-2 5-4l-3-7c-1-2-3-2-5-1l-3 2c-4-2-7-5-9-9l2-3c1-2 1-4-1-5l-5-1z" fill="#e5b822" />
+          <circle cx="31" cy="15" r="10" fill="#a3c475" />
+          <rect x="29.7" y="13.5" width="2.6" height="6.5" rx="1.2" fill="#2b579a" />
+          <circle cx="31" cy="10.8" r="1.4" fill="#2b579a" />
+        </svg>
+
+        <p class="contact-line">
+          Broj: <a href="tel:+38161123456">061 123 456</a>
+        </p>
+
+        <svg class="phone-info-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 10c-2 0-4 2-4 5 0 13 10 23 23 23 3 0 5-2 5-4l-3-7c-1-2-3-2-5-1l-3 2c-4-2-7-5-9-9l2-3c1-2 1-4-1-5l-5-1z" fill="#e5b822" />
+          <circle cx="31" cy="15" r="10" fill="#a3c475" />
+          <rect x="29.7" y="13.5" width="2.6" height="6.5" rx="1.2" fill="#2b579a" />
+          <circle cx="31" cy="10.8" r="1.4" fill="#2b579a" />
+        </svg>
+      </div>
+
+      <p class="contact-line mail-line">
+        Mail: <a href="mailto:tsz.support@gmail.com">tsz.support@gmail.com</a>
+      </p>
+
+      <p class="contact-line address-line">
+        Adresa: Jugoslovenska 4, Beograd, Železnik
+      </p>
+
+      <a
+        class="maps-link"
+        href="https://www.google.com/maps/search/?api=1&query=Jugoslovenska+4,+Beograd,+Zeleznik"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Otvori lokaciju na Google mapama"
+        aria-label="Otvori Jugoslovenska 4, Beograd, Železnik na Google mapama"
+      >
+        <svg class="maps-icon" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="24" width="84" height="84" rx="14" fill="#e8eaed" />
+          <path d="M24 24H76L10 90V38C10 30.3 16.3 24 24 24Z" fill="#34a853" />
+          <path d="M76 24L94 42V94C94 101.7 87.7 108 80 108H32L76 24Z" fill="#f1f3f4" />
+          <path d="M10 90L76 24L86 34L20 100L10 90Z" fill="#fbbc04" />
+          <path d="M20 100L52 68L92 108H32C24 108 20 100 20 100Z" fill="#4285f4" />
+          <text x="33" y="58" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25" fill="#ffffff">G</text>
+          <path d="M84 10C68.5 10 56 22.5 56 38C56 59 84 88 84 88C84 88 112 59 112 38C112 22.5 99.5 10 84 10Z" fill="#ea4335" />
+          <circle cx="84" cy="38" r="10.5" fill="#8c1d18" />
+        </svg>
+      </a>
+
+      <svg class="footer-books-cap" viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="26" y="122" width="164" height="32" rx="7" fill="#f3a833" />
+        <rect x="38" y="127" width="146" height="22" rx="4" fill="#fbf6e8" />
+        <line x1="42" y1="134" x2="180" y2="134" stroke="#dfd6c3" stroke-width="2" />
+        <line x1="42" y1="141" x2="180" y2="141" stroke="#dfd6c3" stroke-width="2" />
+
+        <rect x="18" y="92" width="164" height="30" rx="7" fill="#f26b6b" />
+        <rect x="30" y="97" width="146" height="20" rx="4" fill="#fbf6e8" />
+        <line x1="34" y1="103" x2="172" y2="103" stroke="#dfd6c3" stroke-width="2" />
+        <line x1="34" y1="110" x2="172" y2="110" stroke="#dfd6c3" stroke-width="2" />
+
+        <path d="M62 56V78C62 86 144 86 144 78V56" fill="#2366b8" />
+        <polygon points="103,24 196,46 103,68 10,46" fill="#3a86e8" />
+        <line x1="176" y1="51" x2="176" y2="102" stroke="#f5c443" stroke-width="3.2" stroke-linecap="round" />
+        <polygon points="171,102 181,102 183,115 169,115" fill="#f5c443" />
+      </svg>
+    </div>
+  </footer>
+
+  <script>
+    const subjectTitle = document.getElementById('naziv-predmeta');
+    const subjectSelect = document.getElementById('izbor-predmeta');
+
+    function primeniPredmet(predmet) {
+      const vrednost = predmet && predmet.trim() ? predmet.trim() : 'izabrani predmet';
+      subjectTitle.textContent = vrednost;
+      subjectSelect.value = Array.from(subjectSelect.options).some((opt) => opt.value === vrednost)
+        ? vrednost
+        : 'izabrani predmet';
+    }
+
+    try {
+      const sacuvaniPredmet = localStorage.getItem('tsz_izabrani_predmet');
+      if (sacuvaniPredmet) {
+        primeniPredmet(sacuvaniPredmet);
+      }
+    } catch (e) {
+    }
+
+    subjectSelect.addEventListener('change', () => {
+      const izabrano = subjectSelect.value;
+      primeniPredmet(izabrano);
+      try {
+        if (izabrano === 'izabrani predmet') {
+          localStorage.removeItem('tsz_izabrani_predmet');
+        } else {
+          localStorage.setItem('tsz_izabrani_predmet', izabrano);
+        }
+      } catch (e) {
+      }
+    });
+  </script>
+</body>
+</html>

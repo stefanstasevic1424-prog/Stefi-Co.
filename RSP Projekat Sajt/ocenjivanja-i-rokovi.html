@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ocenjivanja i rokovi - Tehnička škola Železnik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --orange-bg: #ef6724;
+      --white: #ffffff;
+      --text-dark: #111827;
+      --navy: #1d3657;
+      --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--orange-bg);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    .exams-page {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      padding: 28px 32px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .top-home-link {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      color: #111111;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      z-index: 10;
+    }
+
+    .top-home-link:hover,
+    .top-home-link:focus-visible {
+      transform: scale(1.08);
+      background-color: rgba(255, 255, 255, 0.18);
+      outline: none;
+    }
+
+    .top-home-link svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .exams-main-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      font-weight: 700;
+      color: var(--white);
+      text-align: center;
+      margin-top: 6px;
+      margin-bottom: 26px;
+    }
+
+    .exams-card {
+      background-color: var(--white);
+      color: var(--text-dark);
+      width: min(100%, 1060px);
+      border-radius: 34px;
+      padding: 36px 36px 46px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .exams-card-subtitle {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .exams-content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .window-board {
+      background-color: #141517;
+      border-radius: 8px;
+      padding: 12px 14px 16px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+      max-width: 430px;
+      width: 100%;
+      justify-self: center;
+    }
+
+    .window-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px 14px;
+    }
+
+    .window-bar-line {
+      height: 11px;
+      background-color: var(--white);
+      border-radius: 4px;
+    }
+
+    .window-bar-wide {
+      flex: 1;
+      margin-right: 28px;
+    }
+
+    .window-bar-short {
+      width: 34px;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .slot-cell {
+      background-color: var(--white);
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+      font-family: 'Lora', serif;
+      color: #2563eb;
+      font-weight: 700;
+      font-size: 1.45rem;
+    }
+
+    .slot-subject {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #111827;
+      font-weight: 500;
+      font-size: 0.92rem;
+      line-height: 1.15;
+    }
+
+    .deadlines-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-left: 8px;
+      width: 100%;
+    }
+
+    .deadlines-heading {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.3rem, 2vw, 1.75rem);
+      font-weight: 600;
+      color: #2563eb;
+      align-self: center;
+      margin-bottom: 18px;
+    }
+
+    .deadline-list {
+      list-style: none;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .deadline-row {
+      display: grid;
+      grid-template-columns: 1.35fr auto;
+      align-items: baseline;
+      gap: 16px;
+      font-family: 'Lora', serif;
+      font-size: clamp(1.02rem, 1.6vw, 1.35rem);
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    .deadline-left {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .deadline-arrow {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      letter-spacing: -1px;
+    }
+
+    .deadline-date {
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .back-link-wrap {
+      margin-top: 26px;
+      text-align: center;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background-color: var(--navy);
+      color: var(--white);
+      font-size: 0.98rem;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 10px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+      transition: background-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .back-btn:hover,
+    .back-btn:focus-visible {
+      background-color: #152842;
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .contact-footer {
+      position: relative;
+      width: 100%;
+      background-color: var(--orange-bg);
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 24px 56px;
+    }
+
+    .footer-home-link {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      color: #111111;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      z-index: 10;
+    }
+
+    .footer-home-link:hover,
+    .footer-home-link:focus-visible {
+      transform: scale(1.08);
+      background-color: rgba(255, 255, 255, 0.18);
+      outline: none;
+    }
+
+    .footer-home-link svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .contact-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 700;
+      color: var(--white);
+      text-align: center;
+      margin-top: 4px;
+      margin-bottom: 28px;
+      letter-spacing: 0.3px;
+    }
+
+    .contact-card {
+      position: relative;
+      background-color: var(--white);
+      width: min(100%, 1060px);
+      min-height: 470px;
+      border-radius: 34px;
+      padding: 42px 32px 54px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card-subtitle {
+      font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 34px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+
+    .phone-info-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .contact-line {
+      font-size: clamp(1.1rem, 1.75vw, 1.48rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.4;
+    }
+
+    .contact-line a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .contact-line a:hover {
+      color: var(--orange-bg);
+      text-decoration: underline;
+    }
+
+    .mail-line {
+      margin-bottom: 36px;
+    }
+
+    .address-line {
+      margin-bottom: 30px;
+    }
+
+    .maps-link {
+      display: inline-block;
+      margin-top: 6px;
+      transition: transform 0.22s ease;
+    }
+
+    .maps-link:hover,
+    .maps-link:focus-visible {
+      transform: scale(1.07);
+      outline: none;
+    }
+
+    .maps-icon {
+      width: 112px;
+      height: 112px;
+      display: block;
+    }
+
+    .footer-books-cap {
+      position: absolute;
+      right: 34px;
+      bottom: 18px;
+      width: 195px;
+      height: auto;
+      pointer-events: none;
+    }
+
+    @media (max-width: 900px) {
+      .exams-content-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .deadlines-panel {
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .exams-page {
+        padding: 22px 16px 36px;
+      }
+
+      .exams-card {
+        padding: 26px 18px 34px;
+        border-radius: 26px;
+      }
+
+      .slot-cell {
+        height: 46px;
+        font-size: 1.15rem;
+      }
+
+      .slot-subject {
+        font-size: 0.76rem;
+      }
+
+      .deadline-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .deadline-date {
+        text-align: left;
+      }
+
+      .top-home-link,
+      .footer-home-link {
+        top: 14px;
+        right: 14px;
+      }
+
+      .contact-card {
+        padding: 34px 20px 44px;
+        border-radius: 26px;
+      }
+
+      .footer-books-cap {
+        position: static;
+        margin-top: 26px;
+        width: 155px;
+      }
+    }
+  </style>
+</head>
+<body id="vrh">
+  <section class="exams-page" aria-labelledby="naslov-ocenjivanja">
+    <a class="top-home-link" href="index.html#vrh" title="Početna stranica" aria-label="Početna stranica">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5" />
+        <path d="M5 9.5V20h14V9.5" />
+        <path d="M9.5 20v-6h5v6" />
+      </svg>
+    </a>
+
+    <h1 id="naslov-ocenjivanja" class="exams-main-title">Ocenjivanja i rokovi</h1>
+
+    <div class="exams-card">
+      <h2 class="exams-card-subtitle">Pregled predmeta i rokova svih ocenjivanja</h2>
+
+      <div class="exams-content-grid">
+        <div class="window-board" aria-label="Tabela rasporeda ocenjivanja po časovima">
+          <div class="window-top-bar">
+            <div class="window-bar-line window-bar-wide"></div>
+            <div class="window-bar-line window-bar-short"></div>
+          </div>
+
+          <div class="slots-grid">
+            <div class="slot-cell">1</div>
+            <div class="slot-cell">2</div>
+            <div class="slot-cell">3</div>
+            <div class="slot-cell">4</div>
+
+            <div class="slot-cell"></div>
+            <div class="slot-cell"></div>
+            <div class="slot-cell"><span class="slot-subject">RSP</span></div>
+            <div class="slot-cell"></div>
+
+            <div class="slot-cell"><span class="slot-subject">Srpski</span></div>
+            <div class="slot-cell"></div>
+            <div class="slot-cell"></div>
+            <div class="slot-cell"></div>
+
+            <div class="slot-cell"></div>
+            <div class="slot-cell"><span class="slot-subject">Matematika</span></div>
+            <div class="slot-cell"></div>
+            <div class="slot-cell"><span class="slot-subject">Testiranje<br />softvera</span></div>
+          </div>
+        </div>
+
+        <div class="deadlines-panel">
+          <h3 class="deadlines-heading">Rokovi ocenjivanja:</h3>
+
+          <ul class="deadline-list">
+            <li class="deadline-row">
+              <span class="deadline-left">
+                <span>RSP — Kontrolni rad</span>
+                <span class="deadline-arrow">---&gt;</span>
+              </span>
+              <span class="deadline-date">3.09.2026.</span>
+            </li>
+
+            <li class="deadline-row">
+              <span class="deadline-left">
+                <span>Srpski jezik — Pismeni zadatak</span>
+                <span class="deadline-arrow">---&gt;</span>
+              </span>
+              <span class="deadline-date">1.10.2026.</span>
+            </li>
+
+            <li class="deadline-row">
+              <span class="deadline-left">
+                <span>Matematika — Test</span>
+                <span class="deadline-arrow">---&gt;</span>
+              </span>
+              <span class="deadline-date">2.11.2026.</span>
+            </li>
+
+            <li class="deadline-row">
+              <span class="deadline-left">
+                <span>Testiranje softvera — Praktični rad</span>
+                <span class="deadline-arrow">---&gt;</span>
+              </span>
+              <span class="deadline-date">4.11.2026.</span>
+            </li>
+
+            <li class="deadline-row">
+              <span class="deadline-left">
+                <span>Engleski — Usmeni i test</span>
+                <span class="deadline-arrow">---&gt;</span>
+              </span>
+              <span class="deadline-date">10.11.2026.</span>
+            </li>
+
+            <li class="deadline-row">
+              <span class="deadline-left">
+                <span>Programiranje — Zadatak</span>
+                <span class="deadline-arrow">---&gt;</span>
+              </span>
+              <span class="deadline-date">16.11.2026.</span>
+            </li>
+
+            <li class="deadline-row">
+              <span class="deadline-left">
+                <span>Preduzetništvo — Prezentacija</span>
+                <span class="deadline-arrow">---&gt;</span>
+              </span>
+              <span class="deadline-date">20.11.2026.</span>
+            </li>
+
+            <li class="deadline-row">
+              <span class="deadline-left">
+                <span>Računarske mreže i sistemi — Test</span>
+                <span class="deadline-arrow">---&gt;</span>
+              </span>
+              <span class="deadline-date">25.11.2026.</span>
+            </li>
+
+            <li class="deadline-row">
+              <span class="deadline-left">
+                <span>Veb programiranje — Projekat</span>
+                <span class="deadline-arrow">---&gt;</span>
+              </span>
+              <span class="deadline-date">1.12.2026.</span>
+            </li>
+
+            <li class="deadline-row">
+              <span class="deadline-left">
+                <span>Baze podataka — Upitni test</span>
+                <span class="deadline-arrow">---&gt;</span>
+              </span>
+              <span class="deadline-date">8.12.2026.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="back-link-wrap">
+        <a class="back-btn" href="pregled-predmeta.html">← Nazad na pregled predmeta</a>
+      </div>
+    </div>
+  </section>
+
+  <footer id="kontakt" class="contact-footer">
+    <a class="footer-home-link" href="index.html#vrh" title="Nazad na početnu stranicu" aria-label="Nazad na početnu stranicu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5" />
+        <path d="M5 9.5V20h14V9.5" />
+        <path d="M9.5 20v-6h5v6" />
+      </svg>
+    </a>
+
+    <h2 class="contact-title">Kontakt administratora</h2>
+
+    <div class="contact-card">
+      <p class="card-subtitle">OVDJE MOŽETE NAĆI KONTAKT I SUPPORT:</p>
+
+      <div class="contact-row">
+        <svg class="phone-info-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 10c-2 0-4 2-4 5 0 13 10 23 23 23 3 0 5-2 5-4l-3-7c-1-2-3-2-5-1l-3 2c-4-2-7-5-9-9l2-3c1-2 1-4-1-5l-5-1z" fill="#e5b822" />
+          <circle cx="31" cy="15" r="10" fill="#a3c475" />
+          <rect x="29.7" y="13.5" width="2.6" height="6.5" rx="1.2" fill="#2b579a" />
+          <circle cx="31" cy="10.8" r="1.4" fill="#2b579a" />
+        </svg>
+
+        <p class="contact-line">
+          Broj: <a href="tel:+38161123456">061 123 456</a>
+        </p>
+
+        <svg class="phone-info-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 10c-2 0-4 2-4 5 0 13 10 23 23 23 3 0 5-2 5-4l-3-7c-1-2-3-2-5-1l-3 2c-4-2-7-5-9-9l2-3c1-2 1-4-1-5l-5-1z" fill="#e5b822" />
+          <circle cx="31" cy="15" r="10" fill="#a3c475" />
+          <rect x="29.7" y="13.5" width="2.6" height="6.5" rx="1.2" fill="#2b579a" />
+          <circle cx="31" cy="10.8" r="1.4" fill="#2b579a" />
+        </svg>
+      </div>
+
+      <p class="contact-line mail-line">
+        Mail: <a href="mailto:tsz.support@gmail.com">tsz.support@gmail.com</a>
+      </p>
+
+      <p class="contact-line address-line">
+        Adresa: Jugoslovenska 4, Beograd, Železnik
+      </p>
+
+      <a
+        class="maps-link"
+        href="https://www.google.com/maps/search/?api=1&query=Jugoslovenska+4,+Beograd,+Zeleznik"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Otvori lokaciju na Google mapama"
+        aria-label="Otvori Jugoslovenska 4, Beograd, Železnik na Google mapama"
+      >
+        <svg class="maps-icon" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="24" width="84" height="84" rx="14" fill="#e8eaed" />
+          <path d="M24 24H76L10 90V38C10 30.3 16.3 24 24 24Z" fill="#34a853" />
+          <path d="M76 24L94 42V94C94 101.7 87.7 108 80 108H32L76 24Z" fill="#f1f3f4" />
+          <path d="M10 90L76 24L86 34L20 100L10 90Z" fill="#fbbc04" />
+          <path d="M20 100L52 68L92 108H32C24 108 20 100 20 100Z" fill="#4285f4" />
+          <text x="33" y="58" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25" fill="#ffffff">G</text>
+          <path d="M84 10C68.5 10 56 22.5 56 38C56 59 84 88 84 88C84 88 112 59 112 38C112 22.5 99.5 10 84 10Z" fill="#ea4335" />
+          <circle cx="84" cy="38" r="10.5" fill="#8c1d18" />
+        </svg>
+      </a>
+
+      <svg class="footer-books-cap" viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="26" y="122" width="164" height="32" rx="7" fill="#f3a833" />
+        <rect x="38" y="127" width="146" height="22" rx="4" fill="#fbf6e8" />
+        <line x1="42" y1="134" x2="180" y2="134" stroke="#dfd6c3" stroke-width="2" />
+        <line x1="42" y1="141" x2="180" y2="141" stroke="#dfd6c3" stroke-width="2" />
+
+        <rect x="18" y="92" width="164" height="30" rx="7" fill="#f26b6b" />
+        <rect x="30" y="97" width="146" height="20" rx="4" fill="#fbf6e8" />
+        <line x1="34" y1="103" x2="172" y2="103" stroke="#dfd6c3" stroke-width="2" />
+        <line x1="34" y1="110" x2="172" y2="110" stroke="#dfd6c3" stroke-width="2" />
+
+        <path d="M62 56V78C62 86 144 86 144 78V56" fill="#2366b8" />
+        <polygon points="103,24 196,46 103,68 10,46" fill="#3a86e8" />
+        <line x1="176" y1="51" x2="176" y2="102" stroke="#f5c443" stroke-width="3.2" stroke-linecap="round" />
+        <polygon points="171,102 181,102 183,115 169,115" fill="#f5c443" />
+      </svg>
+    </div>
+  </footer>
+</body>
+</html>

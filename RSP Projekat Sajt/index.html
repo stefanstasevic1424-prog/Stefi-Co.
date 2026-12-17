@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tehnička škola Železnik - organizacija učenja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-top: #cfe1f5;
+      --bg-mid: #dbe8f7;
+      --bg-bottom: #e8eff8;
+      --sidebar-bg: rgba(235, 241, 248, 0.72);
+      --navy: #1d3657;
+      --navy-dark: #152842;
+      --orange: #ef6724;
+      --text-dark: #111827;
+      --white: #ffffff;
+      --shadow-soft: 0 10px 25px rgba(29, 54, 87, 0.08);
+      --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--navy);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
+      overflow-x: hidden;
+    }
+
+    /* ================= GORNJI DEO (POČETNA) ================= */
+    .page-shell {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 270px 1fr 230px;
+      align-items: start;
+      padding: 18px 28px 28px;
+      gap: 20px;
+    }
+
+    /* Levi panel menija */
+    .sidebar {
+      background: var(--sidebar-bg);
+      backdrop-filter: blur(4px);
+      border-radius: 6px;
+      padding: 16px 18px 22px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      z-index: 2;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .menu-header-box {
+      background-color: var(--navy);
+      color: var(--white);
+      text-align: center;
+      padding: 10px 16px;
+      border-radius: 8px;
+      margin: 0 auto 20px;
+      width: 145px;
+      box-shadow: 0 4px 10px rgba(29, 54, 87, 0.18);
+    }
+
+    .menu-header-box h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .menu-list li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .menu-list li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      top: -1px;
+      color: var(--navy);
+      font-size: 1.2rem;
+      line-height: 1.35;
+    }
+
+    .menu-link {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--navy);
+      font-family: 'Lora', serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.35;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .menu-link:hover,
+    .menu-link:focus-visible {
+      color: var(--orange);
+      transform: translateX(4px);
+      outline: none;
+    }
+
+    /* Centralni deo */
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-top: 2px;
+      z-index: 2;
+    }
+
+    .school-logo-link {
+      display: inline-block;
+      text-decoration: none;
+      margin-bottom: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    .school-logo-link:hover {
+      transform: scale(1.02);
+    }
+
+    .school-logo-svg {
+      width: 158px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(29, 54, 87, 0.12));
+    }
+
+    .hero-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--navy);
+      max-width: 720px;
+      margin-bottom: 20px;
+    }
+
+    .hero-banner {
+      display: inline-block;
+      background-color: var(--orange);
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 10px;
+      max-width: 560px;
+      box-shadow: 0 8px 18px rgba(239, 103, 36, 0.24);
+      margin-bottom: 22px;
+    }
+
+    .hero-banner p {
+      font-size: clamp(0.95rem, 1.35vw, 1.18rem);
+      font-weight: 500;
+      line-height: 1.38;
+    }
+
+    .bookshelf-illustration {
+      width: min(100%, 430px);
+      height: auto;
+      display: block;
+      margin-top: 4px;
+      filter: drop-shadow(0 10px 18px rgba(29, 54, 87, 0.12));
+    }
+
+    /* Desni gornji blok: Registracija + donje knjige */
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      min-height: calc(100vh - 46px);
+      z-index: 2;
+    }
+
+    .register-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--navy);
+      margin-top: 4px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .register-box:hover,
+    .register-box:focus-visible {
+      transform: translateY(-2px);
+      color: var(--orange);
+      outline: none;
+    }
+
+    .register-label {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .register-icon {
+      width: 68px;
+      height: 68px;
+      display: block;
+    }
+
+    .stack-books-illustration {
+      width: min(100%, 245px);
+      height: auto;
+      display: block;
+      margin-top: auto;
+      filter: drop-shadow(0 12px 20px rgba(29, 54, 87, 0.14));
+    }
+
+    /* ================= DONJA SEKCIJA (KONTAKT ADMINISTRATORA) ================= */
+    .contact-footer {
+      position: relative;
+      width: 100%;
+      background-color: var(--orange);
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 24px 56px;
+    }
+
+    .home-link {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      color: #111111;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      z-index: 10;
+    }
+
+    .home-link:hover,
+    .home-link:focus-visible {
+      transform: scale(1.08);
+      background-color: rgba(255, 255, 255, 0.18);
+      outline: none;
+    }
+
+    .home-link svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .contact-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 700;
+      color: var(--white);
+      text-align: center;
+      margin-top: 4px;
+      margin-bottom: 28px;
+      letter-spacing: 0.3px;
+    }
+
+    .contact-card {
+      position: relative;
+      background-color: var(--white);
+      width: min(100%, 1060px);
+      min-height: 470px;
+      border-radius: 34px;
+      padding: 42px 32px 54px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card-subtitle {
+      font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 34px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+
+    .phone-info-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .contact-line {
+      font-size: clamp(1.1rem, 1.75vw, 1.48rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.4;
+    }
+
+    .contact-line a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .contact-line a:hover {
+      color: var(--orange);
+      text-decoration: underline;
+    }
+
+    .mail-line {
+      margin-bottom: 36px;
+    }
+
+    .address-line {
+      margin-bottom: 30px;
+    }
+
+    .maps-link {
+      display: inline-block;
+      margin-top: 6px;
+      transition: transform 0.22s ease;
+    }
+
+    .maps-link:hover,
+    .maps-link:focus-visible {
+      transform: scale(1.07);
+      outline: none;
+    }
+
+    .maps-icon {
+      width: 112px;
+      height: 112px;
+      display: block;
+    }
+
+    .footer-books-cap {
+      position: absolute;
+      right: 34px;
+      bottom: 18px;
+      width: 195px;
+      height: auto;
+      pointer-events: none;
+    }
+
+    /* ================= RESPONZIVNOST ================= */
+    @media (max-width: 1024px) {
+      .page-shell {
+        grid-template-columns: 235px 1fr;
+        grid-template-rows: auto auto;
+      }
+
+      .right-column {
+        grid-column: 1 / -1;
+        min-height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        gap: 20px;
+        margin-top: 12px;
+      }
+
+      .stack-books-illustration {
+        margin-top: 0;
+        width: 185px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page-shell {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+
+      .sidebar {
+        order: 2;
+        align-self: stretch;
+      }
+
+      .main-content {
+        order: 1;
+      }
+
+      .right-column {
+        order: 0;
+        justify-content: space-between;
+        padding: 0 6px;
+        margin-top: 0;
+        margin-bottom: 8px;
+      }
+
+      .stack-books-illustration {
+        display: none;
+      }
+
+      .contact-card {
+        padding: 34px 20px 44px;
+        border-radius: 26px;
+      }
+
+      .footer-books-cap {
+        position: static;
+        margin-top: 26px;
+        width: 155px;
+      }
+
+      .home-link {
+        top: 14px;
+        right: 14px;
+      }
+    }
+  </style>
+</head>
+<body id="vrh">
+  <!-- GORNJA SEKCIJA: POČETNA -->
+  <div class="page-shell">
+    <!-- LEVI MENI -->
+    <aside class="sidebar" aria-label="Glavni meni">
+      <div>
+        <div class="menu-header-box">
+          <h2>MENI</h2>
+        </div>
+        <ul class="menu-list">
+          <li><a class="menu-link" href="pregled-predmeta.html">Pregled predmeta</a></li>
+          <li><a class="menu-link" href="domaci-zadaci.html">Domaći zadaci iz svih predmeta</a></li>
+          <li><a class="menu-link" href="ocenjivanja-i-rokovi.html">Ocenjivanja i rokovi iz svih predmeta</a></li>
+          <li><a class="menu-link" href="raspored-casova.html">Raspored časova</a></li>
+          <li><a class="menu-link" href="pracenje-napretka.html">Praćenje napretka učenika</a></li>
+          <li><a class="menu-link" href="#kontakt">Kontakt administratora</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- CENTRALNI SADRŽAJ -->
+    <main class="main-content">
+      <a class="school-logo-link" href="#vrh" aria-label="Početna - Tehnička škola Železnik">
+        <svg class="school-logo-svg" viewBox="0 0 220 155" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="212" height="147" rx="18" fill="#ffffff" />
+          <polygon points="110,12 85,38 135,38" fill="#1d5fa7" />
+          <polyline points="86,34 98,22 110,34 122,22 134,34" fill="none" stroke="#ef6724" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="110" y="61" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18.5" fill="#1d3657">ТЕХНИЧКА</text>
+          <text x="110" y="83" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="21" fill="#1d3657">ШКОЛА</text>
+          <text x="110" y="106" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="20.5" fill="#1d3657">ЖЕЛЕЗНИК</text>
+          <line x1="22" y1="115" x2="198" y2="115" stroke="#1d3657" stroke-width="1.3" />
+          <text x="110" y="130" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9.5" letter-spacing="0.4" fill="#1d3657">ОРГАНИЗАЦИЈА УЧЕЊА</text>
+        </svg>
+      </a>
+
+      <h1 class="hero-title">
+        Tehnička škola<br />
+        Železnik -<br />
+        organizacija učenja
+      </h1>
+
+      <div class="hero-banner">
+        <p>
+          Aplikacija koja omogućava svim učenicima da<br />
+          pametno organizuju svoje školske obaveze
+        </p>
+      </div>
+
+      <!-- Polica sa knjigama i kaktusom -->
+      <svg class="bookshelf-illustration" viewBox="0 0 460 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Polica sa knjigama i kaktusom">
+        <rect x="62" y="42" width="38" height="136" rx="4" fill="#1f4e8c" />
+        <rect x="62" y="54" width="38" height="6" fill="#f4b41a" />
+        <rect x="62" y="156" width="38" height="6" fill="#f4b41a" />
+        <circle cx="81" cy="108" r="5" fill="#f4b41a" />
+
+        <rect x="104" y="66" width="32" height="112" rx="4" fill="#d94e32" />
+        <rect x="104" y="78" width="32" height="5" fill="#f7d060" />
+        <rect x="104" y="158" width="32" height="5" fill="#f7d060" />
+
+        <rect x="140" y="54" width="36" height="124" rx="4" fill="#5aa2d8" />
+        <rect x="148" y="72" width="20" height="88" rx="3" fill="#f4c542" />
+        <circle cx="158" cy="88" r="2.5" fill="#1d3657" />
+        <circle cx="158" cy="102" r="2.5" fill="#1d3657" />
+        <circle cx="158" cy="116" r="2.5" fill="#1d3657" />
+        <circle cx="158" cy="130" r="2.5" fill="#1d3657" />
+        <circle cx="158" cy="144" r="2.5" fill="#1d3657" />
+
+        <rect x="180" y="74" width="30" height="104" rx="4" fill="#ef6724" />
+        <rect x="186" y="86" width="18" height="78" rx="2" fill="#f9d57e" />
+
+        <path d="M225 112C225 96 249 96 249 112V140H225V112Z" fill="#529954" />
+        <path d="M249 118C257 118 261 112 261 105C261 101 255 101 255 106C255 110 252 112 249 112" fill="#529954" />
+        <path d="M225 122C217 122 213 116 213 110C213 106 219 106 219 111C219 115 222 116 225 116" fill="#529954" />
+        <polygon points="218,139 256,139 251,178 223,178" fill="#d97a43" />
+        <rect x="215" y="135" width="44" height="7" rx="3" fill="#e58b52" />
+
+        <rect x="268" y="68" width="28" height="110" rx="4" fill="#f0b626" />
+        <line x1="276" y1="82" x2="276" y2="164" stroke="#c88d12" stroke-width="2.5" />
+        <line x1="288" y1="82" x2="288" y2="164" stroke="#c88d12" stroke-width="2.5" />
+
+        <rect x="300" y="48" width="38" height="130" rx="4" fill="#275c9e" />
+        <rect x="308" y="64" width="22" height="98" rx="3" fill="#4f8fd4" />
+        <circle cx="319" cy="84" r="2.2" fill="#f9d57e" />
+        <circle cx="319" cy="98" r="2.2" fill="#f9d57e" />
+        <circle cx="319" cy="112" r="2.2" fill="#f9d57e" />
+
+        <rect x="342" y="70" width="32" height="108" rx="4" fill="#cf462b" />
+        <rect x="342" y="82" width="32" height="5" fill="#f5c95c" />
+        <rect x="342" y="160" width="32" height="5" fill="#f5c95c" />
+
+        <rect x="24" y="178" width="412" height="13" rx="6" fill="#9c5a2b" />
+        <rect x="36" y="191" width="388" height="8" rx="4" fill="#7d441e" />
+      </svg>
+    </main>
+
+    <!-- DESNA KOLONA: REGISTRACIJA I KNJIGE SA KAPOM -->
+    <div class="right-column">
+      <a class="register-box" href="registracija.html" aria-label="Registracija">
+        <span class="register-label">Registracija</span>
+        <svg class="register-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="34" cy="26" r="13" fill="#2c3e58" />
+          <path d="M12 64C12 49 22 42 34 42C42 42 48 45 52 50" fill="none" stroke="#2c3e58" stroke-width="11" stroke-linecap="round" />
+          <path
+            d="M44 54L53 63L70 43"
+            fill="none"
+            stroke="#2c3e58"
+            stroke-width="6.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+
+      <!-- Naslagane knjige sa maturskom kapom -->
+      <svg class="stack-books-illustration" viewBox="0 0 260 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Naslagane knjige sa maturskom kapom">
+        <polygon points="122,12 184,34 122,56 60,34" fill="#274673" />
+        <path d="M92 45V60C92 67 152 67 152 60V45" fill="#1e375c" />
+        <line x1="184" y1="34" x2="194" y2="66" stroke="#f0b626" stroke-width="3.5" stroke-linecap="round" />
+        <circle cx="194" cy="69" r="4.5" fill="#f0b626" />
+
+        <rect x="64" y="68" width="128" height="28" rx="6" fill="#d94e32" />
+        <rect x="74" y="72" width="114" height="20" rx="3" fill="#f7f4eb" />
+        <line x1="78" y1="78" x2="182" y2="78" stroke="#d5cfc2" stroke-width="2" />
+        <line x1="78" y1="85" x2="182" y2="85" stroke="#d5cfc2" stroke-width="2" />
+
+        <rect x="52" y="96" width="142" height="32" rx="6" fill="#f0b626" />
+        <rect x="62" y="100" width="128" height="24" rx="3" fill="#f7f4eb" />
+        <line x1="66" y1="107" x2="184" y2="107" stroke="#d5cfc2" stroke-width="2" />
+        <line x1="66" y1="115" x2="184" y2="115" stroke="#d5cfc2" stroke-width="2" />
+
+        <rect x="68" y="128" width="134" height="30" rx="6" fill="#689f38" />
+        <rect x="76" y="132" width="122" height="22" rx="3" fill="#f7f4eb" />
+        <line x1="80" y1="138" x2="192" y2="138" stroke="#d5cfc2" stroke-width="2" />
+        <line x1="80" y1="146" x2="192" y2="146" stroke="#d5cfc2" stroke-width="2" />
+
+        <rect x="46" y="158" width="152" height="34" rx="6" fill="#2d68a6" />
+        <rect x="56" y="162" width="138" height="26" rx="3" fill="#f7f4eb" />
+        <line x1="60" y1="170" x2="188" y2="170" stroke="#d5cfc2" stroke-width="2" />
+        <line x1="60" y1="178" x2="188" y2="178" stroke="#d5cfc2" stroke-width="2" />
+
+        <rect x="60" y="192" width="140" height="32" rx="6" fill="#cf462b" />
+        <rect x="70" y="196" width="126" height="24" rx="3" fill="#f7f4eb" />
+        <line x1="74" y1="203" x2="190" y2="203" stroke="#d5cfc2" stroke-width="2" />
+        <line x1="74" y1="211" x2="190" y2="211" stroke="#d5cfc2" stroke-width="2" />
+
+        <rect x="38" y="224" width="166" height="38" rx="7" fill="#1b3f6b" />
+        <rect x="50" y="229" width="150" height="28" rx="4" fill="#f7f4eb" />
+        <line x1="54" y1="237" x2="194" y2="237" stroke="#d5cfc2" stroke-width="2" />
+        <line x1="54" y1="246" x2="194" y2="246" stroke="#d5cfc2" stroke-width="2" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- DONJA SEKCIJA NA DNU STRANICE: KONTAKT ADMINISTRATORA -->
+  <footer id="kontakt" class="contact-footer">
+    <a class="home-link" href="#vrh" title="Nazad na vrh stranice" aria-label="Nazad na vrh stranice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5" />
+        <path d="M5 9.5V20h14V9.5" />
+        <path d="M9.5 20v-6h5v6" />
+      </svg>
+    </a>
+
+    <h2 class="contact-title">Kontakt administratora</h2>
+
+    <div class="contact-card">
+      <p class="card-subtitle">OVDE MOŽETE NAĆI KONTAKT I SUPPORT:</p>
+
+      <div class="contact-row">
+        <!-- Leva ikonica slušalice + info -->
+        <svg class="phone-info-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 10c-2 0-4 2-4 5 0 13 10 23 23 23 3 0 5-2 5-4l-3-7c-1-2-3-2-5-1l-3 2c-4-2-7-5-9-9l2-3c1-2 1-4-1-5l-5-1z" fill="#e5b822" />
+          <circle cx="31" cy="15" r="10" fill="#a3c475" />
+          <rect x="29.7" y="13.5" width="2.6" height="6.5" rx="1.2" fill="#2b579a" />
+          <circle cx="31" cy="10.8" r="1.4" fill="#2b579a" />
+        </svg>
+
+        <p class="contact-line">
+          Broj: <a href="tel:+38161123456">061 123 456</a>
+        </p>
+
+        <!-- Desna ikonica slušalice + info -->
+        <svg class="phone-info-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 10c-2 0-4 2-4 5 0 13 10 23 23 23 3 0 5-2 5-4l-3-7c-1-2-3-2-5-1l-3 2c-4-2-7-5-9-9l2-3c1-2 1-4-1-5l-5-1z" fill="#e5b822" />
+          <circle cx="31" cy="15" r="10" fill="#a3c475" />
+          <rect x="29.7" y="13.5" width="2.6" height="6.5" rx="1.2" fill="#2b579a" />
+          <circle cx="31" cy="10.8" r="1.4" fill="#2b579a" />
+        </svg>
+      </div>
+
+      <p class="contact-line mail-line">
+        Mail: <a href="mailto:tsz.support@gmail.com">tsz.support@gmail.com</a>
+      </p>
+
+      <p class="contact-line address-line">
+        Adresa: Jugoslovenska 4, Beograd, Železnik
+      </p>
+
+      <!-- Google Maps ikonica koja otvara lokaciju škole -->
+      <a
+        class="maps-link"
+        href="https://www.google.com/maps/search/?api=1&query=Jugoslovenska+4,+Beograd,+Zeleznik"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Otvori lokaciju na Google mapama"
+        aria-label="Otvori Jugoslovenska 4, Beograd, Železnik na Google mapama"
+      >
+        <svg class="maps-icon" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="24" width="84" height="84" rx="14" fill="#e8eaed" />
+          <path d="M24 24H76L10 90V38C10 30.3 16.3 24 24 24Z" fill="#34a853" />
+          <path d="M76 24L94 42V94C94 101.7 87.7 108 80 108H32L76 24Z" fill="#f1f3f4" />
+          <path d="M10 90L76 24L86 34L20 100L10 90Z" fill="#fbbc04" />
+          <path d="M20 100L52 68L92 108H32C24 108 20 100 20 100Z" fill="#4285f4" />
+          <text x="33" y="58" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25" fill="#ffffff">G</text>
+          <!-- Crveni pin -->
+          <path d="M84 10C68.5 10 56 22.5 56 38C56 59 84 88 84 88C84 88 112 59 112 38C112 22.5 99.5 10 84 10Z" fill="#ea4335" />
+          <circle cx="84" cy="38" r="10.5" fill="#8c1d18" />
+        </svg>
+      </a>
+
+      <!-- Dve knjige i maturska kapa dole desno -->
+      <svg class="footer-books-cap" viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Donja žuta knjiga -->
+        <rect x="26" y="122" width="164" height="32" rx="7" fill="#f3a833" />
+        <rect x="38" y="127" width="146" height="22" rx="4" fill="#fbf6e8" />
+        <line x1="42" y1="134" x2="180" y2="134" stroke="#dfd6c3" stroke-width="2" />
+        <line x1="42" y1="141" x2="180" y2="141" stroke="#dfd6c3" stroke-width="2" />
+
+        <!-- Gornja roze/crvena knjiga -->
+        <rect x="18" y="92" width="164" height="30" rx="7" fill="#f26b6b" />
+        <rect x="30" y="97" width="146" height="20" rx="4" fill="#fbf6e8" />
+        <line x1="34" y1="103" x2="172" y2="103" stroke="#dfd6c3" stroke-width="2" />
+        <line x1="34" y1="110" x2="172" y2="110" stroke="#dfd6c3" stroke-width="2" />
+
+        <!-- Plava maturska kapa -->
+        <path d="M62 56V78C62 86 144 86 144 78V56" fill="#2366b8" />
+        <polygon points="103,24 196,46 103,68 10,46" fill="#3a86e8" />
+        <line x1="176" y1="51" x2="176" y2="102" stroke="#f5c443" stroke-width="3.2" stroke-linecap="round" />
+        <polygon points="171,102 181,102 183,115 169,115" fill="#f5c443" />
+      </svg>
+    </div>
+  </footer>
+</body>
+</html>
